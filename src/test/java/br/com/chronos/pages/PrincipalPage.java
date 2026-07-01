@@ -1,26 +1,26 @@
 package br.com.chronos.pages;
 
-import org.openqa.selenium.By;
+import br.com.chronos.maps.PrincipalMap;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
 
 public class PrincipalPage {
     private WebDriver driver;
+    private PrincipalMap principalMap;
+
 
     public PrincipalPage(WebDriver driver) {
         this.driver = driver;
+        principalMap = new PrincipalMap();
+        PageFactory.initElements(driver,principalMap);
     }
     public String getTitulo() {
-        String xpathTitulo = "//section[2]//h4";
-        WebElement textTitulo = driver.findElement(By.xpath(xpathTitulo));
-        String titulo = textTitulo.getText();
-        return titulo;
-    }
-    public void clickBotao() {
-        String xpathBotao ="//section[2]/div[3]//a";
-        WebElement btntTitulo = driver.findElement(By.xpath(xpathBotao));
-        btntTitulo.click();
+        return principalMap.textTitulo.getText();
 
+    }
+
+    public void clickBotao() {
+        principalMap.btntTitulo.click();
     }
 
 }
